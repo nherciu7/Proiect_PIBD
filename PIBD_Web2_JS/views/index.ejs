@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestiune Liste (Node.js)</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #f4f4f4;
+      }
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background-color: #28a745;
+        color: white;
+      }
+      a.btn {
+        text-decoration: none;
+        padding: 5px 10px;
+        color: white;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      .del {
+        background: #dc3545;
+      }
+      .edit {
+        background: #ffc107;
+        color: black !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Aplicație Gestiune Liste</h1>
+    <div class="card">
+      <h3>Adaugă Listă</h3>
+      <form action="/add" method="POST">
+        <input
+          type="text"
+          name="nume_lista"
+          placeholder="Nume"
+          required
+          style="padding: 8px"
+        />
+        <input
+          type="text"
+          name="descriere"
+          placeholder="Descriere"
+          required
+          style="padding: 8px"
+        />
+        <button
+          type="submit"
+          style="padding: 8px; background: green; color: white; border: none"
+        >
+          Adaugă
+        </button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Liste Existente</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nume</th>
+            <th>Descriere</th>
+            <th>Abonați</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% liste.forEach(function(lista) { %>
+          <tr>
+            <td><%= lista.list_id %></td>
+            <td><%= lista.list_name %></td>
+            <td><%= lista.description %></td>
+            <td><strong><%= lista.total_subscribers %></strong></td>
+            <td>
+              <a href="/edit/<%= lista.list_id %>" class="btn edit">Edit</a>
+              <a
+                href="/delete/<%= lista.list_id %>"
+                class="btn del"
+                onclick="return confirm('Stergi lista?')"
+                >Sterge</a
+              >
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

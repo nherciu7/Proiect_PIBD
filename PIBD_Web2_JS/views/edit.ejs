@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family: sans-serif; padding: 40px">
+    <h2>Editează Lista</h2>
+    <form action="/update/<%= lista.list_id %>" method="POST">
+      <label>Nume Listă:</label><br />
+      <input
+        type="text"
+        name="nume_lista"
+        value="<%= lista.list_name %>"
+        required
+      /><br /><br />
+
+      <label>Descriere:</label><br />
+      <input
+        type="text"
+        name="descriere"
+        value="<%= lista.description %>"
+        required
+      /><br /><br />
+
+      <button type="submit">Salvează Modificările</button>
+      <a href="/">Anulează</a>
+    </form>
+  </body>
+</html>

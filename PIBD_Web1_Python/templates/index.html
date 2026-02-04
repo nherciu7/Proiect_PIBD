@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestiune Membri & Abonamente</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .section {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background: #f9f9f9;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background: white;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+      .btn {
+        text-decoration: none;
+        padding: 5px 10px;
+        color: white;
+        border-radius: 3px;
+        font-size: 12px;
+      }
+      .btn-del {
+        background-color: #dc3545;
+      }
+      .btn-edit {
+        background-color: #ffc107;
+        color: black;
+      }
+      .btn-add {
+        background-color: #28a745;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Panou Control (Python)</h1>
+
+    <div class="section">
+      <h3>1. Gestiune Membri</h3>
+      <form action="/add" method="post" style="margin-bottom: 10px">
+        <input type="text" name="nume" placeholder="Nume complet" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <button type="submit" class="btn-add">Adaugă Membru</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nume</th>
+            <th>Email</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for membru in lista_membri %}
+          <tr>
+            <td>{{ membru.member_id }}</td>
+            <td>{{ membru.full_name }}</td>
+            <td>{{ membru.email }}</td>
+            <td>
+              <a href="/edit/{{ membru.member_id }}" class="btn btn-edit"
+                >Edit</a
+              >
+              <a
+                href="/delete/{{ membru.member_id }}"
+                class="btn btn-del"
+                onclick="return confirm('Sigur stergi?')"
+                >Sterge</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section" style="background-color: #e3f2fd">
+      <h3>2. Gestiune Abonamente (Relatia M:N)</h3>
+      <p>Asociază un membru cu o listă:</p>
+
+      <form action="/subscribe" method="post">
+        <select name="member_id" required>
+          <option value="" disabled selected>Alege Membru...</option>
+          {% for m in lista_membri %}
+          <option value="{{ m.member_id }}">{{ m.full_name }}</option>
+          {% endfor %}
+        </select>
+
+        <select name="list_id" required>
+          <option value="" disabled selected>Alege Lista...</option>
+          {% for l in liste_disponibile %}
+          <option value="{{ l.list_id }}">{{ l.list_name }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-add">Creează Legătură</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID Legătură</th>
+            <th>Membru</th>
+            <th>Abonat la Lista</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sub in abonamente %}
+          <tr>
+            <td>{{ sub.subscription_id }}</td>
+            <td>{{ sub.full_name }}</td>
+            <td>{{ sub.list_name }}</td>
+            <td>
+              <a
+                href="/unsubscribe/{{ sub.subscription_id }}"
+                class="btn btn-del"
+                >Dezbonează</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

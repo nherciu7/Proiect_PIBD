@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family: sans-serif; padding: 20px">
+    <h2>Editează Membru</h2>
+    <form method="post">
+      <label>Nume:</label><br />
+      <input
+        type="text"
+        name="nume"
+        value="{{ membru.full_name }}"
+        required
+      /><br /><br />
+      <label>Email:</label><br />
+      <input
+        type="email"
+        name="email"
+        value="{{ membru.email }}"
+        required
+      /><br /><br />
+      <button
+        type="submit"
+        style="background: green; color: white; padding: 10px"
+      >
+        Salvează Modificările
+      </button>
+      <a href="/">Anulează</a>
+    </form>
+  </body>
+</html>
